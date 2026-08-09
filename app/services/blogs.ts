@@ -1,25 +1,24 @@
-const blogs = [
-  {id: 1, title: 'Neovim is the best', author: 'Primeagen', url: 'terminal.sh', likes: 10},
-  {id: 2, title: 'Claude is great', author: 'Theo3', url: 't3.gg', likes: 0},
-]
+import { db } from "@/db"
+import { eq } from "drizzle-orm"
+import { blogs } from "@/db/schema"
 
-let nextId = 3
-
-export const getBlogs = () => {
-  return blogs
+export const getBlogs = async () => {
+  return db.query.blogs.findMany()
 }
 
-export const addBlog = (title: string, author: string, url: string) => {
-  blogs.push({ id: nextId++, title, author, url, likes: 0 })
+export const addBlog = async (title: string, author: string, url: string) => {
+  await db.insert(blogs).values({ title, author, url })
 }
 
-export const getBlogById = (id: number) => {
-  return blogs.find(blog => blog.id === id)
+export const getBlogById = async (id: number) => {
+  return db.query.blogs.findFirst({
+    where: eq(blogs.id, id)
+  })
 }
 
-export const likeBlog = (id: number) => {
-  const blog = blogs.find(blog => blog.id === id)
+export const likeBlog = async (id: number) => {
+  const blog = await getBlogById(id)
   if (blog) {
-    ++blog.likes
+    await db.update(blogs).set({ likes: blog.likes + 1 }).where(eq(blogs.id, id))
   }
 }

@@ -3,10 +3,10 @@ import { getBlogs } from '../services/blogs'
 
 const Blogs = async({ searchParams }: { searchParams: Promise<{ filter?: string }> }) => {
   const { filter } = await searchParams
-  const allBlogs = getBlogs().sort((a, b) => b.likes - a.likes)
+  const allBlogs = await getBlogs()
   const blogs = filter 
-    ? allBlogs.filter(blog => blog.title.toLowerCase().includes(filter.toLowerCase()))
-    : allBlogs
+    ? allBlogs.filter(blog => blog.title.toLowerCase().includes(filter.toLowerCase())).sort((a, b) => b.likes - a.likes)
+    : allBlogs.sort((a, b) => b.likes - a.likes)
 
   return(
     <div>
