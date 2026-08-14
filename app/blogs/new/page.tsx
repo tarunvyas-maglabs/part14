@@ -1,28 +1,35 @@
-import { createBlog } from "@/app/actions/blogs"
+"use client"
+
+import { BlogFormState, createBlog } from "@/app/actions/blogs"
+import { useActionState } from "react"
 
 const NewBlog = () => {
+  const [state, formAction] = useActionState(createBlog, {} as BlogFormState)
   return (
     <div>
       <h2>New Blog</h2>
-      <form action={createBlog}>
+      <form action={formAction}>
         <div>
           <label>
             Title
-            <input type="text" name="title" required/>
+            <input id="title" type="text" name="title" defaultValue={state.values?.title} required/>
           </label>
         </div>
+        {state.errors?.title && <p style={{ color: 'red' }}>{state.errors.title}</p>}
         <div>
           <label>
             Author
-            <input type="text" name="author" required/>
+            <input id="author" type="text" name="author" defaultValue={state.values?.author} required/>
           </label>
         </div>
+        {state.errors?.author && <p style={{ color: 'red' }}>{state.errors.author}</p>}
         <div>
           <label>
             Url
-            <input type="text" name="url" required/>
+            <input id="url" type="text" name="url" defaultValue={state.values?.url} required/>
           </label>
         </div>
+        {state.errors?.url && <p style={{ color: 'red' }}>{state.errors.url}</p>}
         <button type="submit">Create</button>
       </form>
     </div>

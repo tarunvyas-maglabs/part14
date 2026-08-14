@@ -8,6 +8,27 @@
       "when": 1786263797107,
       "tag": "0000_tough_bloodstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1786356573255,
+      "tag": "0001_short_the_hood",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1786356697251,
+      "tag": "0002_blue_nemesis",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1786524614897,
+      "tag": "0003_daffy_sally_floyd",
+      "breakpoints": true
     }
   ]
 }
