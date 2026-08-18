@@ -1,5 +1,8 @@
+import "./globals.css"
+import { NotificationProvider } from "./components/NotificationProvider";
 import AuthSessionProvider from "./components/AuthProvider";
 import NavBar from "./components/NavBar";
+import Notification from "./components/Notification";
 
 export default function RootLayout({
   children,
@@ -10,8 +13,11 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AuthSessionProvider>
-          <NavBar/>
-          {children}
+          <NotificationProvider>
+            <NavBar/>
+            <Notification/>
+            {children}
+          </NotificationProvider>
         </AuthSessionProvider>
       </body>
     </html>
