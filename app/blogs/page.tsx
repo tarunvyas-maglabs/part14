@@ -9,16 +9,16 @@ const Blogs = async({ searchParams }: { searchParams: Promise<{ filter?: string 
     : allBlogs.sort((a, b) => b.likes - a.likes)
 
   return(
-    <div>
-      <h2>Blogs</h2>
-        <form>
-          <input type='search' name="filter" defaultValue={filter}/>
-          <button type='submit'>Search</button> 
-        </form>
-      <ul>
+    <div className="max-w-2xl mx-auto p-6">
+      <h2 className='text-2xl font-bold mb-4'>Blogs</h2>
+      <form className='flex items-center mb-4 gap-4'>
+        <input type='search' name="filter" defaultValue={filter} className='border rounded'/>
+        <button type='submit' className='bg-blue-600 py-1 px-4 text-white hover:bg-blue-500 text-sm rounded'>Search</button> 
+      </form>
+      <ul className="space-y-2">
         {blogs.map(blog => (
-          <li key={blog.id}>
-            <Link href={`/blogs/${blog.id}`}>{blog.title} by {blog.author}, likes: {blog.likes}</Link>
+          <li key={blog.id} className="border rounded p-3 hover:bg-gray-50">
+            <Link href={`/blogs/${blog.id}`} className="text-blue-600 hover:underline">{blog.title} by {blog.author}</Link>
           </li>
         ))}
       </ul>
