@@ -5,6 +5,8 @@ import { users } from "@/db/schema"
 import bcrypt from "bcryptjs"
 import { eq } from "drizzle-orm"
 import { redirect } from "next/navigation"
+import { createUser, updateToken } from "../services/users"
+import { revalidatePath } from "next/cache"
 
 export type RegisterUserFormState = {
   errors?: {
@@ -58,7 +60,17 @@ export const registerUser = async (prevState: RegisterUserFormState, formData: F
 
   const passwordHash = await bcrypt.hash(password, 10)
 
-  await db.insert(users).values({ username, name, passwordHash })
+  await createUser(username, name, passwordHash)
   
   redirect("/login")
+}
+
+export const createToken = async (formData: FormData) => {
+  const id = formData.get('id')
+  if(!id) {
+    throw new Error('Invalid id')
+  }
+  const token = crypto.randomUUID()
+  await updateToken(Number(id), token)
+  revalidatePath("/me")
 }

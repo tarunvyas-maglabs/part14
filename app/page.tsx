@@ -1,6 +1,10 @@
+"use client"
+import Homepage from './homepage.mdx'
 
 export default function Home() {
   return (
-    <h1>Hello</h1>
+    <div className="markdown mx-auto px-40">
+      <Homepage/>
+    </div>
   );
 }
