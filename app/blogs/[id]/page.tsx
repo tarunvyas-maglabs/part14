@@ -16,10 +16,10 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   }
 
   return(
-    <div className="max-w-2xl mx-auto p-6">
+    <div data-testid="blog-detail" className="max-w-2xl mx-auto p-6">
       <div className="max-w-2xl p-6 flex flex-col gap-2 shadow">
-        <h2 className="font-bold text-2xl">{blog.title}</h2> 
-        <h4 className="font-medium text-m">By {blog.author}</h4>
+        <h2 data-testid="blog-title" className="font-bold text-2xl">{blog.title}</h2> 
+        <h4 data-testid="blog-author" className="font-medium text-m">By {blog.author}</h4>
         <div className="flex gap-4 items-center">
           <p>likes: {blog.likes}</p>
           <form action={like}>
@@ -30,7 +30,7 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
             <form action={addBlogToReadingList}>
               <input type="hidden" name="blogId" value={blog.id}/>
               <input type="hidden" name="userId" value={user.id}/>
-              <button type="submit" className="px-4 py-2 rounded bg-green-600 text-white hover:bg-green-500">add to reading list</button>
+              <button type="submit" data-testid="add-to-reading-list-button" className="px-4 py-2 rounded bg-green-600 text-white hover:bg-green-500">add to reading list</button>
             </form>
             )}
         </div>

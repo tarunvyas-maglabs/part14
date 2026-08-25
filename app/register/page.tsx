@@ -15,7 +15,7 @@ export default function RegisterPage() {
             <input id="username" type="text" name="username" defaultValue={state.values?.username} required/>
           </label>
         </div>
-        {state.errors?.username && <p style={{ color: 'red' }}>{state.errors.username}</p>}
+        {state.errors?.username && <p data-testid="username-error"  style={{ color: 'red' }}>{state.errors.username}</p>}
         <div>
           <label>
             Name
@@ -36,8 +36,8 @@ export default function RegisterPage() {
             <input id="confirm-password" type="password" name="confirm-password" defaultValue={state.values?.confirmPassword} required/>
           </label>
         </div>
-        {state.errors?.confirmPassword && <p style={{ color: 'red' }}>{state.errors.confirmPassword}</p>}
-        <button type="submit">register</button>
+        {state.errors?.confirmPassword && <p data-testid="passwordConfirm-error" style={{ color: 'red' }}>{state.errors.confirmPassword}</p>}
+        <button type="submit" data-testid="register-button">register</button>
       </form>
     </div>
   )

@@ -10,9 +10,11 @@ export const DELETE = async () => {
     )
   }
 
-  await db.delete(readingList)
-  await db.delete(blogs)
-  await db.delete(users)
+  await db.batch([
+    db.delete(readingList),
+    db.delete(blogs),
+    db.delete(users),
+  ])
 
   return NextResponse.json({ success: true }, { status: 200 })
 }

@@ -37,12 +37,12 @@ const NewBlog = () => {
         {state.errors?.author && <p style={{ color: 'red' }}>{state.errors.author}</p>}
         <div>
           <label className="flex items-center gap-2">
-            Url
+            URL
             <input id="url" type="text" name="url" className="border rounded" defaultValue={state.values?.url} required/>
           </label>
         </div>
         {state.errors?.url && <p style={{ color: 'red' }}>{state.errors.url}</p>}
-        <button type="submit" className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-500">Create</button>
+        <button type="submit"  data-testid="create-blog-button" className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-500">Create</button>
       </form>
     </div>
   )
